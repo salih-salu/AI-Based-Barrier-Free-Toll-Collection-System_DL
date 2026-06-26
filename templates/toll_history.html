@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Toll History</title>
+
+    <style>
+
+        body{
+            background:#0f172a;
+            color:white;
+            font-family:Segoe UI;
+            padding:30px;
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:30px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:#1e293b;
+        }
+
+        th,td{
+            padding:15px;
+            border:1px solid #334155;
+            text-align:center;
+        }
+
+        th{
+            background:#2563eb;
+        }
+
+        tr:nth-child(even){
+            background:#243447;
+        }
+
+        .back-btn{
+            display:inline-block;
+            margin-bottom:20px;
+            padding:10px 20px;
+            background:#2563eb;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+        }
+
+        .summary-card{
+            background:#2563eb;
+            padding:20px;
+            border-radius:12px;
+            margin-bottom:25px;
+            text-align:center;
+            box-shadow:0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .summary-card h2{
+            margin-bottom:10px;
+            font-size:20px;
+        }
+
+        .summary-card h1{
+            font-size:40px;
+            color:white;
+        }
+
+        .paid{
+            color: #22c55e;
+            font-weight: bold;
+        }
+
+        .pending{
+            color: #ef4444;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <a href="/" class="back-btn">
+        ← Back
+    </a>
+
+    <h1>Toll Plaza Transaction History</h1>
+    <div class="summary-card">
+        <h2>Total Toll Collection</h2>
+        <h1>₹ {{ total_amount }}</h1>
+    </div>
+    <table>
+
+        <tr>
+            <th>SI No</th>
+            <th>Plate Number</th>
+            <th>Owner Name</th>
+            <th>Fastag Ac/No</th>
+            <th>Date & Time</th>
+            <th>Amount</th>
+            <th>Toll Status</th>
+        </tr>
+
+        {% for row in records %}
+
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[4] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[5]}}</td>
+            <td class="{% if row[6] == 'Paid' %} paid {% elif row[6] == 'Pending' %} pending {% endif %}">{{ row[6]}}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+
+</html>
