@@ -27,33 +27,51 @@ last_deduction = {}
 
 low_balance_frames = {}
 
-def can_deduct(plate_number):
+# def can_deduct(plate_number):
 
+#     current_time = time.time()
+
+#     if plate_number not in last_deduction:
+
+#         last_deduction[plate_number] = current_time
+
+#         return True, 0
+
+#     elapsed = current_time - last_deduction[plate_number]
+
+#     if elapsed >= 60:
+
+#         last_deduction[plate_number] = current_time
+
+#         return True, 0
+
+#     remaining = int(60 - elapsed)
+
+#     return False, remaining
+    
+    
+def can_deduct(plate_number, cooldown=300):
     current_time = time.time()
 
     if plate_number not in last_deduction:
-
         last_deduction[plate_number] = current_time
-
         return True, 0
 
     elapsed = current_time - last_deduction[plate_number]
 
-    if elapsed >= 60:
-
+    if elapsed >= cooldown:
         last_deduction[plate_number] = current_time
-
         return True, 0
 
-    remaining = int(60 - elapsed)
-
+    remaining = int(cooldown - elapsed)
     return False, remaining
-    
 
 
 def process_frame(frame):
+    # frame = cv2.resize(frame, (640, 360))
+    
 
-    vehicle_results = vehicle_model(frame, conf=0.6)
+    vehicle_results = vehicle_model(frame, imgsz=640, conf=0.6)
     # print(vehicle_results)
 
     for result in vehicle_results:
@@ -78,11 +96,11 @@ def process_frame(frame):
                 cv2.putText(
                     frame,
                     "Car",
-                    (x1, y1 - 10),
+                    (x1, y1 - 12),
                     cv2.FONT_HERSHEY_SIMPLEX,
-                    0.8,
+                    2.5,
                     (0, 255, 0),
-                    2
+                    8
                 )
 
                 car_crop = frame[y1:y2, x1:x2]
@@ -114,7 +132,7 @@ def process_frame(frame):
                             (px1, py1),
                             (px2, py2),
                             (255, 0, 0),
-                            2
+                            6
                         )
 
                         plate_crop = frame[
@@ -252,6 +270,9 @@ def process_frame(frame):
                                 payment_status = (
                                     f"Toll Already Paid ({remaining}s)"
                                 )
+                                # payment_status = (
+                                #     f"Toll Already Paid "
+                                # )
                         
 
                         
@@ -259,30 +280,30 @@ def process_frame(frame):
                             cv2.putText(
                                 frame,
                                 plate_text,
-                                (px1, py1 - 15),
+                                (px1, py1 - 30),
                                 cv2.FONT_HERSHEY_SIMPLEX,
-                                0.8,
+                                1.5,
                                 (0, 255, 255),
-                                2
+                                3
                             )
                             cv2.putText(
                                 frame,
                                 f"Owner: {owner}",
-                                (px1, py1 - 45),
+                                (px1, py1 - 80),
                                 cv2.FONT_HERSHEY_SIMPLEX,
-                                0.7,
+                                1.5,
                                 (0,255,0),
-                                2
+                                3
                             )
 
                             cv2.putText(
                                 frame,
                                 f"Balance: Rs.{balance}",
-                                (px1, py1 - 75),
+                                (px1, py1 - 130),
                                 cv2.FONT_HERSHEY_SIMPLEX,
-                                0.7,
+                                1.5,
                                 (255,255,0),
-                                2
+                                3
                             )
                             if payment_status == "Toll Paid":
 
@@ -295,11 +316,11 @@ def process_frame(frame):
                             cv2.putText(
                                 frame,
                                 payment_status,
-                                (px1, py1 - 105),
+                                (px1, py1 - 180),
                                 cv2.FONT_HERSHEY_SIMPLEX,
-                                0.7,
+                                1.5,
                                 color,
-                                2
+                                3
                             )
                             if plate_text in low_balance_frames:
 
@@ -310,9 +331,9 @@ def process_frame(frame):
                                         "INSUFFICIENT BALANCE",
                                         (50, 100),
                                         cv2.FONT_HERSHEY_SIMPLEX,
-                                        1.2,
+                                        2.5,
                                         (0, 0, 255),
-                                        3
+                                        4
                                     )
 
                                     low_balance_frames[plate_text] -= 1

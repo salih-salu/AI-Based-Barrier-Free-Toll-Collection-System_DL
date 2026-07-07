@@ -116,7 +116,7 @@ cursor.execute("""
     UPDATE vehicles
     SET balance = ?
     WHERE id = ?
-""", (200, 7))
+""", (100, 7))
 
 
 conn.commit()
